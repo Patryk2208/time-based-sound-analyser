@@ -62,7 +62,6 @@ def _export_txt(filepath, audio_filename, frame_data, clip_features, sample_rate
         f.write("\n--- Energia (STE) ---\n")
         f.write(f"Średnia: {clip_features.get('ste_mean', 0):.6f}\n")
         f.write(f"LSTER: {clip_features.get('LSTER', 0):.4f}\n")
-        f.write(f"Entropia energii: {clip_features.get('energy_entropy', 0):.4f}\n")
 
         f.write("\n--- ZCR ---\n")
         f.write(f"Średnia: {clip_features.get('zcr_mean', 0):.4f}\n")
@@ -175,7 +174,6 @@ def _export_markdown(filepath, audio_filename, frame_data, clip_features, sample
         f.write("### Energia (STE)\n")
         f.write(f"- Średnia: `{clip_features.get('ste_mean', 0):.6f}`\n")
         f.write(f"- LSTER: `{clip_features.get('LSTER', 0):.4f}`\n")
-        f.write(f"- Entropia energii: `{clip_features.get('energy_entropy', 0):.4f}`\n\n")
 
         f.write("### ZCR\n")
         f.write(f"- Średnia: `{clip_features.get('zcr_mean', 0):.4f}`\n")

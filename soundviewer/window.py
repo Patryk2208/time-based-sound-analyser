@@ -30,6 +30,7 @@ class AudioAnalyzerApp:
         self.samples = None
         self.duration = None
         self.frame_data = None
+        self.current_frame_marker = None
 
         # Parametry analizy
         self.frame_length_ms = tk.IntVar(value=25)
@@ -160,7 +161,7 @@ class AudioAnalyzerApp:
         self.frame_slider.pack(fill=tk.X)
 
         # Podsumowanie (parametry klipu)
-        summary_frame = ttk.LabelFrame(right_frame, text="Podsumowanie")
+        summary_frame = ttk.LabelFrame(right_frame, text="Klip")
         summary_frame.pack(fill=tk.BOTH, expand=True, pady=(5, 0))
 
         self.summary_text = tk.Text(summary_frame, height=12, width=30,
@@ -236,6 +237,7 @@ class AudioAnalyzerApp:
     def on_frame_select(self, value):
         if self.frame_data:
             self._update_frame_info(int(float(value)))
+            self.redraw()
 
     # ==================== OBLICZENIA ====================
 
@@ -372,6 +374,20 @@ class AudioAnalyzerApp:
 
         if self.samples is not None:
             self.ax.set_xlim(0, self.duration)
+
+        if self.frame_data and self.frame_slider.get() != 0:
+            frame_idx = int(self.frame_slider.get())
+            if frame_idx < len(self.frame_data['time_centers']):
+                frame_time = self.frame_data['time_centers'][frame_idx]
+
+                self.current_frame_marker = self.ax.axvline(
+                    x=frame_time,
+                    color='orange',
+                    linewidth=2,
+                    linestyle='--',
+                    alpha=0.7,
+                    label='Wybrana ramka'
+                )
 
         self.canvas.draw()
 

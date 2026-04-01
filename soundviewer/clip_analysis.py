@@ -202,36 +202,6 @@ def compute_clip_features(frame_features, sample_rate, frame_duration_sec):
     return clip_features
 
 
-def _compute_energy_entropy_simplified(ste, num_frames):
-    """
-    Uproszczona wersja entropii energii.
-    Dzieli klip na segmenty i liczy entropię rozkładu energii.
-    """
-    # Podziel na 10 segmentów
-    num_segments = min(10, num_frames)
-    segment_size = num_frames // num_segments
-
-    segment_energy = []
-    for i in range(num_segments):
-        start = i * segment_size
-        end = (i + 1) * segment_size if i < num_segments - 1 else num_frames
-        segment_energy.append(np.sum(ste[start:end]))
-
-    # Normalizacja
-    total_energy = np.sum(segment_energy)
-    if total_energy > 0:
-        segment_energy_norm = segment_energy / total_energy
-    else:
-        segment_energy_norm = np.zeros(len(segment_energy))
-
-    # Entropia
-    entropy = 0
-    for e in segment_energy_norm:
-        if e > 0:
-            entropy -= e * np.log2(e)
-
-    return entropy
-
 
 def classify_audio_type(clip_features):
     voiced_pct = clip_features.get('voiced_percent', 0)
